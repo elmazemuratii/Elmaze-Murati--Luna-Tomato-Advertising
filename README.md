@@ -18,10 +18,11 @@ LNS / Simulated Annealing: hiq 1–3 anije, rifut më të mirat nga skanimi i nj
 Shrink: kur zgjidhja është e pranueshme, hiqet anija me humbjen më të vogël (K → K−1) dhe LNS riparon gabimin.
 Verifikim: verify_official.py e provon zgjidhjen me lta_udp.py origjinal të ESA-s.
 4. Rezultati
-Anije: 35 (LYAP: 25, AXIAL: 7, DRO: 3)
-MSE: 0.049815 (prag 0.05), objektivi = 35
-Konfirmuar me kodin zyrtar të ESA-s: feasible=True.
-Përpjekjet për 34 anije nuk kaluan brenda kohës që kam provuar; mund të provohet me --time më të gjatë ose seed të tjerë.
+Anije: 30 (LYAP: 23, AXIAL: 4, DRO: 3)
+MSE: 0.049815 (prag 0.05; gabim 135 nga 135 të lejuara), objektivi = 30
+Verifikuar me lta/problem.py; para dorëzimit ekzekuto verify_official.py me lta_udp.py zyrtar.
+Version i mëparshëm: 35 anije (LNS i ngadalshëm, ~5 lëvizje/s). Version i ri: SA me numba (lta/fast_sa.py, ~1M lëvizje/s).
+Për 29 anije: tri përpjekje mbetën në gabim ~157 (prag 135); kërkon pishinë më të gjerë (--zmax) ose strukturë tjetër flote.
 5. Vërejtje
 Në evaluatorin zyrtar, kutia e dytë e Lyapunov/Axial përdor (ph+π)/f (radianë të përzier me kohë të pa-dimensionuar), ndryshe nga
 përshkrimi (okultim në π). Zgjidhja ndjek formulën zyrtare, sepse ajo përcakton pikët. Kjo e bën pozicionin e kutisë së dytë shumë të
@@ -30,7 +31,8 @@ Në vizualizimin 3D, pozicioni i anijes animohet me kutinë e parë; flash-i i o
 
 6. Si ta përdorësh në PyCharm
 pip install -r requirements.txt
-python run_solver.py --time 1700 --per-k 45 --seed 1     # kërkimi (ruan results/best_fleet.json)
+python run_solver.py --time 1700 --per-k 45 --seed 1     # kërkimi i vjetër LNS (ruan results/best_fleet.json)
+python run_fast.py --start results/best_fleet.json --k 29 --time 3000 --seed 3   # SA i shpejtë (numba), ruan results/best_fleet_K29.json nëse është i pranueshëm
 python run_solver.py --start results/best_fleet.json --seed 7 --time 3000   # vazhdim me seed tjetër
 python make_submission.py            # -> results/solution.json
 python verify_official.py results/solution.json "<rruga>/SpOC4/Challenge 3 Luna Tomato Advertising/lta_udp.py"
@@ -40,5 +42,9 @@ create_submission("spoc-4-luna-tomato-advertising", "tie-breaker", x, "solutions
 ku x është fusha x në results/solution.json.
 
 7. Struktura
-lta/problem.py evaluatori · lta/solver.py greedy/LNS/shrink · lta/orbits.py CR3BP (scipy) · lta/viewer_template.html skena three.js ·
+lta/problem.py evaluatori · lta/solver.py greedy/LNS/shrink · lta/fast_sa.py pishina + SA me numba (run_fast.py) · lta/orbits.py CR3BP (scipy) · lta/viewer_template.html skena three.js ·
 data/ bazat e orbitave të ESA-s · results/ zgjidhja dhe faqja 3D.
+
+8. Shënime
+data/db_axial.txt ishte i përzier me tekst nga faqja e Kaggle; tani është i pastruar (kokë + 300 rreshta).
+results/*.json janë tani JSON i vlefshëm. results/lta_3d.html është ende i flotës së vjetër me 35 anije; rigjenerohe me export_3d.py (nuk është në repo).
