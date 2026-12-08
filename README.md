@@ -2,9 +2,9 @@ Luna Tomato Advertising
 
 Autore: Elmaze Murati · Lënda: Dizajni dhe Analiza e Algoritmeve · Data: 08/12/2026
 
-Zgjidhje për sfidën SpOC4 · Luna Tomato Advertising (problemi tie-breaker) të ESA-s. Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktuar, që nga Toka të lexohet mesazhi Morse „Tomatoes for sale". Qëllimi është ta bëjmë këtë me sa më pak anije.
+Zgjidhje për sfidën SpOC4 · Luna Tomato Advertising (problemi tie-breaker) të ESA-s.
+Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktuar, që nga Toka të lexohet mesazhi Morse „Tomatoes for sale“. Qëllimi është ta bëjmë këtë me sa më pak anije.
 
-	
 Anije në zgjidhje	30
 MSE	0.049815 (pragu është 0.05)
 Përbërja e flotës	23 Lyapunov · 4 Axial · 3 DRO
@@ -28,7 +28,7 @@ DRO (Distant Retrograde Orbit)	188	1
 Lyapunov	291	2
 Axial	300	2
 
-Kutia e okultimit. Çdo herë që një anije „bie" në një moment të caktuar të orbitës së vet, ajo prodhon një kuti kohore me gjerësi 0.1036 ditë (= 10 mostra). Sinjali i përbashkët i flotës është shuma e të gjitha kutive, e prerë në intervalin [0, 1], pra dy anije në të njëjtën kohë nuk e errësojnë Hënën më shumë.
+Kutia e okultimit. Çdo herë që një anije „bie“ në një moment të caktuar të orbitës së vet, ajo prodhon një kuti kohore me gjerësi 0.1036 ditë (= 10 mostra). Sinjali i përbashkët i flotës është shuma e të gjitha kutive, e prerë në intervalin [0, 1], pra dy anije në të njëjtën kohë nuk e errësojnë Hënën më shumë.
 
 Pikëzimi.
 
@@ -133,10 +133,14 @@ Rigjenerimi. Faqja ndërtohet nga lta/viewer_template.html dhe results/best_flee
 
 7. Vërejtje të rëndësishme
 
-Kutia e dytë ndjek formulën zyrtare, jo gjeometrinë. Në evaluatorin zyrtar, kutia e dytë e Lyapunov dhe Axial përdor (ph + π) / f, ku radianët përzihen me kohë të pa-dimensionuar. Kjo ndryshon nga përshkrimi (okultim në π). Zgjidhja ndjek formulën zyrtare, sepse ajo përcakton pikët. Pasoja është se pozicioni i kutisë së dytë është shumë i ndjeshëm ndaj fazës, prandaj rrjeta e fazave është e hollë (16384 pika).
+Kutia e dytë ndjek formulën zyrtare, jo gjeometrinë.
+Në evaluatorin zyrtar, kutia e dytë e Lyapunov dhe Axial përdor (ph + π) / f, ku radianët përzihen me kohë të pa-dimensionuar. Kjo ndryshon nga përshkrimi (okultim në π). Zgjidhja ndjek formulën zyrtare, sepse ajo përcakton pikët. Pasoja është se pozicioni i kutisë së dytë është shumë i ndjeshëm ndaj fazës, prandaj rrjeta e fazave është e hollë (16384 pika).
 
-Pse në 3D rreshti jeshil dhe ai i verdhë nuk përputhen plotësisht. Kutia e parë përputhet me gjeometrinë, sepse pika 0 e çdo orbite shtrihet mbi vijën Tokë–Hënë. Kutia e dytë vjen nga formula e frekuencave, jo nga pozicioni, ndaj shpesh bie kur anija është larg Hënës. Ky është një testim i thjeshtë mbi të dhënat, jo rezultat zyrtar. Animacioni e vendos anijen sipas kutisë së parë.
+Pse në 3D rreshti jeshil dhe ai i verdhë nuk përputhen plotësisht.
+Kutia e parë përputhet me gjeometrinë, sepse pika 0 e çdo orbite shtrihet mbi vijën Tokë–Hënë. Kutia e dytë vjen nga formula e frekuencave, jo nga pozicioni, ndaj shpesh bie kur anija është larg Hënës. Ky është një testim i thjeshtë mbi të dhënat, jo rezultat zyrtar. Animacioni e vendos anijen sipas kutisë së parë.
 
-Të dhënat. Bazat e orbitave data/db_*.txt vijnë nga materialet e sfidës së ESA-s (Optimize) dhe përdoren këtu vetëm për qëllime mësimore. data/db_axial.txt është pastruar nga teksti shtesë që kishte i përzier (kokë + 300 rreshta). results/*.json janë JSON të vlefshëm.
+Të dhënat.
+Bazat e orbitave data/db_*.txt vijnë nga materialet e sfidës së ESA-s (Optimize) dhe përdoren këtu vetëm për qëllime mësimore. data/db_axial.txt është pastruar nga teksti shtesë që kishte i përzier (kokë + 300 rreshta). results/*.json janë JSON të vlefshëm.
 
-Mjedisi. lta/problem.py funksionon pa heyoka, pa integrim numerik. heyoka nevojitet vetëm nëse përdor lta_udp.py zyrtar për vizatim ose propagim.
+Mjedisi.
+lta/problem.py funksionon pa heyoka, pa integrim numerik. heyoka nevojitet vetëm nëse përdor lta_udp.py zyrtar për vizatim ose propagim.
