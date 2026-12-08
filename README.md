@@ -55,8 +55,6 @@ Algoritmi punon në katër hapa. Ideja e vetme që e bën gjithçka të shpejtë
 3. **Simulated Annealing (SA).** Pranohen herë pas here edhe ndryshime pak më të këqija (kriteri Metropolis), që kërkimi të mos ngecë në një minimum lokal. Versioni i shpejtë me `numba` bën rreth **1 milion lëvizje/sekondë** (versioni i parë LNS bënte ~5 lëvizje/sekondë).
 4. **Shrink.** Kur zgjidhja është e pranueshme, hiqet anija që humb më pak (K → K−1) dhe LNS/SA riparon gabimin. Kjo përsëritet derisa nuk gjendet më zgjidhje e pranueshme.
 
-> **Pse 30 dhe jo 29?** Tri përpjekje për 29 anije mbetën me gabim rreth 157 (kufiri është 135). Për të provuar sërish duhet pishinë më e gjerë kandidatësh (`--zmax`) ose strukturë tjetër flote. Nuk ka garanci që ekziston zgjidhje me 29.
-
 ---
 
 ## 3.  Struktura e repo-s
