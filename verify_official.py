@@ -4,7 +4,7 @@ import numpy as np
 
 def load_official(path):
     sys.modules.setdefault("heyoka", types.ModuleType("heyoka"))
-    src = Path(path).read_text().replace("udp = celestial_morse_code()", "")
+    src = Path(path).read_text(encoding="utf-8").replace("udp = celestial_morse_code()", "")
     ns = {"__file__": str(path)}
     exec(compile(src, str(path), "exec"), ns)
     cls = ns["celestial_morse_code"]
