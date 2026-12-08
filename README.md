@@ -12,7 +12,7 @@ Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktu
 
 ---
 
-## 📑 Përmbajtja
+##  Përmbajtja
 
 1. [Problemi me fjalë të thjeshta](#1--problemi-me-fjalë-të-thjeshta)
 2. [Si e zgjidh kodi](#2--si-e-zgjidh-kodi)
