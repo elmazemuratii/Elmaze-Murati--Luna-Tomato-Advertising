@@ -24,7 +24,7 @@ Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktu
 
 ---
 
-## 1. 🎯 Problemi me fjalë të thjeshta
+## 1.  Problemi me fjalë të thjeshta
 
 **Mesazhi.** Teksti ` Tomatoes for sale ` kthehet në kod Morse, pastaj në një sinjal binar prej **2710 mostrash** (`1` = Hëna errësohet, `0` = nuk errësohet). Pika, vija dhe pauzat kanë kohëzgjatje të përcaktuara, dhe i gjithë mesazhi zë rreth 0.9 të një periudhe sinodike (periudha e Hënës).
 
@@ -46,7 +46,7 @@ Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktu
 
 ---
 
-## 2. 🧠 Si e zgjidh kodi
+## 2.  Si e zgjidh kodi
 
 Algoritmi punon në katër hapa. Ideja e vetme që e bën gjithçka të shpejtë është se baza e të dhënave ka tashmë frekuencat e okultimit, ndaj **nuk nevojitet integrim numerik** gjatë kërkimit.
 
@@ -59,7 +59,7 @@ Algoritmi punon në katër hapa. Ideja e vetme që e bën gjithçka të shpejtë
 
 ---
 
-## 3. 🗂️ Struktura e repo-s
+## 3.  Struktura e repo-s
 
 ```
 .
@@ -90,7 +90,7 @@ Algoritmi punon në katër hapa. Ideja e vetme që e bën gjithçka të shpejtë
 
 ---
 
-## 4. ▶️ Si ta ekzekutosh
+## 4.  Si ta ekzekutosh
 
 ### Instalimi
 
@@ -119,7 +119,7 @@ Paketat: `numpy`, `scipy`, `matplotlib`, dhe `numba` (për SA-në e shpejtë).
 
 ---
 
-## 5. 📤 Formati i zgjidhjes dhe dorëzimi
+## 5.  Formati i zgjidhjes dhe dorëzimi
 
 **Vektori `x`** ka gjatësi **4674** (N + 5N, ku N = 188 + 291 + 300 = 779):
 
@@ -138,7 +138,7 @@ ku `x` është fusha `x` e `results/solution.json`. Për këtë nevojitet llogar
 
 ---
 
-## 6. 🌍 Pamja 3D
+## 6.  Pamja 3D
 
 `results/lta_3d.html` është një faqe interaktive me three.js që tregon flotën në kuadrin rrotullues Tokë–Hënë.
 
@@ -162,7 +162,7 @@ ku `x` është fusha `x` e `results/solution.json`. Për këtë nevojitet llogar
 
 ---
 
-## 7. ⚠️ Vërejtje të rëndësishme
+## 7.  Vërejtje të rëndësishme
 
 **Kutia e dytë ndjek formulën zyrtare, jo gjeometrinë.**
 Në evaluatorin zyrtar, kutia e dytë e Lyapunov dhe Axial përdor `(ph + π) / f`, ku radianët përzihen me kohë të pa-dimensionuar. Kjo ndryshon nga përshkrimi (okultim në π). Zgjidhja ndjek formulën zyrtare, sepse ajo përcakton pikët. Pasoja është se pozicioni i kutisë së dytë është shumë i ndjeshëm ndaj fazës, prandaj rrjeta e fazave është e hollë (16384 pika).
