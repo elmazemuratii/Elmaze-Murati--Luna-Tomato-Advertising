@@ -1,5 +1,7 @@
 # Luna Tomato Advertising
 
+**Autore:** Elmaze Murati · **Lënda:** Dizajni dhe Analiza e Algoritmeve · **Data:** 08/12/2026
+
 Zgjidhje për sfidën **SpOC4 · Luna Tomato Advertising** (problemi *tie-breaker*) të ESA-s.
 Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktuar, që nga Toka të lexohet mesazhi Morse **„Tomatoes for sale"**. Qëllimi është ta bëjmë këtë me **sa më pak anije**.
 
@@ -8,7 +10,8 @@ Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktu
 | **Anije në zgjidhje** | **30** |
 | **MSE** | 0.049815 (pragu është 0.05) |
 | **Përbërja e flotës** | 23 Lyapunov · 4 Axial · 3 DRO |
-| **Verifikim** | i përputhur me kodin zyrtar të ESA-s (`verify_official.py`) |
+| **Verifikim** | i përputhur me kodin zyrtar të ESA-s (`verify_official.py`): `objective=30, feasible=True` |
+| **Provë me 29 anije** | gabimi më i mirë 139 mostra, pragu është 135, pra **jo e pranueshme** (shih [seksionin 8](#8--provat-me-29-anije)) |
 
 ---
 
@@ -21,6 +24,7 @@ Detyra: një flotë anijesh rreth Hënës e errëson Hënën me ritëm të caktu
 5. [Formati i zgjidhjes dhe dorëzimi](#5--formati-i-zgjidhjes-dhe-dorëzimi)
 6. [Pamja 3D](#6--pamja-3d)
 7. [Vërejtje të rëndësishme](#7--vërejtje-të-rëndësishme)
+8. [Provat me 29 anije](#8--provat-me-29-anije)
 
 ---
 
@@ -84,7 +88,7 @@ Algoritmi punon në katër hapa. Ideja e vetme që e bën gjithçka të shpejtë
 └── README.md
 ```
 
-> `lta_udp.py` (kodi zyrtar i ESA-s) **nuk është në repo**, sepse është material i ESA-s dhe nuk ripublikohet. Shkarkoje nga materialet zyrtare të sfidës dhe përdore vetëm te `verify_official.py`. Skedari është te `.gitignore`.
+> `lta_udp.py` (kodi zyrtar i ESA-s) **nuk është në repo**, sepse është material i ESA-s dhe nuk ripublikohet. Shkarkoje nga materialet zyrtare të sfidës, vendose në folderin kryesor të projektit (pranë `run_solver.py`) dhe përdore vetëm te `verify_official.py`. Skedari është te `.gitignore`.
 
 ---
 
@@ -106,14 +110,21 @@ Paketat: `numpy`, `scipy`, `matplotlib`, dhe `numba` (për SA-në e shpejtë).
 | Vazhdim me seed tjetër | `python run_solver.py --start results/best_fleet.json --seed 7 --time 3000` |
 | Provoj 29 anije me SA të shpejtë | `python run_fast.py --start results/best_fleet.json --k 29 --time 3000 --seed 3` |
 | Krijoj skedarin e dorëzimit | `python make_submission.py` |
-| Verifikoj me kodin zyrtar | `python verify_official.py results/solution.json "<rruga>/lta_udp.py"` |
+| Verifikoj me kodin zyrtar | `python verify_official.py results/solution.json lta_udp.py` |
 | Gjeneroj faqen 3D | `python export_3d.py` |
+
+Komanda e verifikimit supozon që `lta_udp.py` është në folderin kryesor. Nëse e ke diku tjetër, vendos rrugën e plotë në vend të `lta_udp.py`. Rezultati i pritur është:
+
+```
+OFFICIAL  objective=30  spacecraft=30  MSE=0.049815  feasible=True
+```
 
 **Detaje të vogla:**
 
 - `run_solver.py` ruan flotën më të mirë te `results/best_fleet.json`.
 - `run_fast.py` ruan `results/best_fleet_K29.json` **vetëm nëse** zgjidhja është e pranueshme (gabim ≤ 135).
 - `export_3d.py` pranon edhe një flotë tjetër: `python export_3d.py results/best_fleet_K29.json`.
+- `verify_official.py` e lexon `lta_udp.py` me kodim UTF-8, ndaj punon edhe në Windows.
 
 ---
 
@@ -138,7 +149,7 @@ ku `x` është fusha `x` e `results/solution.json`. Për këtë nevojitet llogar
 
 ## 6.  Pamja 3D
 
-`results/lta_3d.html` është një faqe interaktive me three.js që tregon flotën në kuadrin rrotullues Tokë–Hënë.
+`results/lta_3d.html` është një faqe interaktive me three.js që tregon flotën në kuadrin rrotullues Tokë–Hënë. Është një **ilustrim** i zgjidhjes, jo një kopje e saktë gjeometrike e mënyrës si pikëzohet (shih seksionin 7).
 
 **Si ta hapësh.** GitHub e shfaq skedarin vetëm si kod. Shkarkoje (butoni ↓ pranë *Raw*) dhe hape me dy klikime në shfletues. Nevojitet internet, sepse three.js merret nga cloudflare.
 
@@ -169,7 +180,20 @@ Në evaluatorin zyrtar, kutia e dytë e Lyapunov dhe Axial përdor `(ph + π) / 
 Kutia e parë përputhet me gjeometrinë, sepse pika 0 e çdo orbite shtrihet mbi vijën Tokë–Hënë. Kutia e dytë vjen nga formula e frekuencave, jo nga pozicioni, ndaj shpesh bie kur anija është larg Hënës. Ky është një testim i thjeshtë mbi të dhënat, jo rezultat zyrtar. Animacioni e vendos anijen sipas kutisë së parë.
 
 **Të dhënat.**
-`data/db_axial.txt` ishte i përzier me tekst nga faqja e Kaggle. Tani është i pastruar (kokë + 300 rreshta). `results/*.json` janë JSON të vlefshëm.
+Bazat e orbitave `data/db_*.txt` vijnë nga materialet e sfidës së ESA-s (Optimize) dhe përdoren këtu vetëm për qëllime mësimore. `data/db_axial.txt` është pastruar nga teksti shtesë që kishte i përzier (kokë + 300 rreshta). `results/*.json` janë JSON të vlefshëm.
 
 **Mjedisi.**
 `lta/problem.py` funksionon pa `heyoka`, pa integrim numerik. `heyoka` nevojitet vetëm nëse përdor `lta_udp.py` zyrtar për vizatim ose propagim.
+
+---
+
+## 8.  Provat me 29 anije
+
+Pas zgjidhjes me 30 anije provuam ta ulim flotën në 29. **Nuk u gjet zgjidhje e pranueshme.** Pragu është 135 mostra të gabuara.
+
+| Mënyra | Gabimi më i mirë |
+|---|---|
+| SA nga zgjidhja me 30 anije (disa seed dhe temperatura) | 157–160 |
+| SA nga flota fillestare me greedy me rastësi (nisje nga zero, 6 seed) | 139–162 |
+
+Rezultati më i mirë ishte **139**, vetëm 4 mostra mbi pragun. Nisja nga zero hap zona që nuk arrihen nga zgjidhja me 30 anije, por rezultati varet shumë nga seed-i dhe nga koha. Provat u bënë me raunde disa minutëshe në një makinë me 1 bërthamë. Një kërkim më i gjatë (orë, disa seed paralelisht) mund ta arrijë 29, por nuk është garantuar. Prandaj zgjidhja e dorëzuar mbetet ajo me **30 anije**, e verifikuar me kodin zyrtar.
